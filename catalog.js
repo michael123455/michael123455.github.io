@@ -1,0 +1,3 @@
+const state={category:"All",tool:"All"}; const buttons=[...document.querySelectorAll(".filter")], rows=[...document.querySelectorAll(".catalog-row")];
+function update(){let count=0; for(const row of rows){const show=(state.category==="All"||row.dataset.category===state.category)&&(state.tool==="All"||row.dataset.tools.split("|").includes(state.tool)); row.hidden=!show; if(show)count++;} document.querySelector("#count").textContent="Showing "+count+" project"+(count===1?"":"s");document.querySelector("#no-results").hidden=count!==0;}
+buttons.forEach(b=>b.addEventListener("click",()=>{state[b.dataset.kind]=b.dataset.value;buttons.filter(x=>x.dataset.kind===b.dataset.kind).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));update();}));
